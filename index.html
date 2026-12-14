@@ -19,8 +19,7 @@ dialog{padding:25px;background:linear-gradient(#39236a,#170e35);border:1px solid
 @media(max-height:720px){main{width:min(95vw,calc(100svh - 246px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}h1{font-size:19px;margin:0 0 4px}nav{padding:3px 0}b{font-size:16px}#board{margin:8px 0}#tray button{height:66px}#msg{margin:4px 0;font-size:11px}header button{font-size:12px}}
 @media(orientation:landscape) and (max-height:600px){main{width:min(95vw,150svh);display:grid;grid-template-columns:88svh 1fr;gap:6px 16px;align-items:center}#board{grid-area:1/1/6/2;margin:0}h1{margin:0}#tray i{width:3svh}#msg{margin:0}header{flex-wrap:wrap}header button{min-width:40%}dialog{max-height:94svh;padding:12px}dialog svg{display:none}}
 
-#rotate{background:linear-gradient(#754790,#452267);border:1px solid #f1bf68;color:#ffe7ac;font-weight:800;flex:1.12}
-#rotate:disabled{opacity:.5}header{gap:4px}header button{font-size:clamp(10px,3vw,13px);white-space:nowrap}
+header{gap:4px}header button{font-size:clamp(10px,3vw,13px);white-space:nowrap}
 #tray button.dim.selected{opacity:.88;filter:none}
 #tray button.turnable{border:1px dashed #ffd57f;filter:none;opacity:.8}
 #board{position:relative}
@@ -30,7 +29,7 @@ dialog{padding:25px;background:linear-gradient(#39236a,#170e35);border:1px solid
 #msg{white-space:nowrap;font-size:clamp(10px,3vw,13px)}
 @media(orientation:landscape) and (max-height:600px){header button{min-width:0;font-size:10px}#msg{white-space:normal;font-size:11px}}
 </style>
-<main><h1><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg>JEWEL LEGEND</h1><nav><span><small id=mode>남은 시간</small><b id=clock>03:00</b></span><span>점수<b id=score>0</b></span><span>최고 기록<b id=record>0</b></span><span>콤보<b id=combo>–</b></span></nav><div id=board></div><div id=tray></div><p id=msg>블록을 고른 뒤 놓을 위치를 눌러 주세요.</p><header><button id=home>홈</button><button id=rotate aria-label="선택한 블록 시계 방향으로 90도 회전">↻ 회전 3</button><button id=music></button><button id=fx></button><button id=reset>다시 시작</button></header></main>
+<main><h1><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg>JEWEL LEGEND</h1><nav><span><small id=mode>남은 시간</small><b id=clock>03:00</b></span><span>점수<b id=score>0</b></span><span>최고 기록<b id=record>0</b></span><span>콤보<b id=combo>–</b></span></nav><div id=board></div><div id=tray></div><p id=msg aria-live="polite">블록을 고른 뒤 놓을 위치를 눌러 주세요.</p><header><button id=home>홈</button><button id=music></button><button id=fx></button><button id=reset>다시 시작</button></header></main>
 <div id=float></div><dialog id=box><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg><h2 id=heading>3분 타임어택</h2><p id=info>가로·세로 줄을 채워 보석을 지워요. 한 판에 회전 3회, 부활 1회!<br>놓을 곳이 없으면 도전이 끝나요.<br>화면을 나가도 시간은 계속 흘러요.</p><button id=go>도전 시작</button><button id=attack>3분 타임어택</button><button id=cancel hidden>계속하기</button></dialog>
 <script>
 /**
@@ -569,7 +568,7 @@ function arcade() {
 
 const $=id=>document.getElementById(id), board=$('board'),tray=$('tray'),box=$('box'),audio=arcade(),prefs=audioSettings()
 let game=createGame(randomSeed()),timed=false,active=false,base=0,end=0,selected=-1,lastSec=181,gesture=null,screen='home'
-const float=$('float'),hint='블록을 끌거나, 블록을 고른 뒤 보드를 눌러요.'
+const float=$('float'),hint='블록을 끌어서 놓고, 같은 블록을 다시 눌러 회전해요.'
 const cells=Array.from({length:100},(_,n)=>{let a=document.createElement('i');a.dataset.n=n;board.append(a);return a})
 function sync(){audio.sync(active&&prefs.music);for(let k of ['music','fx'])$(k).textContent=(k==='music'?'음악 ':'효과음 ')+(prefs[k]?'켜짐':'꺼짐')}
 for(let k of ['music','fx'])$(k).onclick=()=>{prefs[k]=!prefs[k];saveAudio(prefs);sync();if(k==='fx'&&prefs.fx)audio.play([523,659])}
@@ -597,8 +596,9 @@ function rescue(){
  $('msg').textContent='부활 성공! 작은 블록부터 놓아 보세요.'
  if(prefs.fx)audio.play([392,523,659,784])
 }
-$('rotate').onclick=()=>{
- if(!active||gesture||game.pending||!game.rotations)return
+function rotateSelected(){
+ if(!active||gesture||game.pending)return
+ if(!game.rotations){$('msg').textContent='이번 판 회전 3회를 모두 썼어요.';return}
  if(timed&&!secondsLeft(end)){tick();return}
  const p=game.tray[selected]
  if(!p){$('msg').textContent='회전할 블록을 먼저 골라 주세요.';return}
@@ -639,14 +639,25 @@ function celebrate(){
 function paint(){cells.forEach((a,n)=>{a.dataset.c=game.board[Math.floor(n/10)][n%10];a.className=''})}
 function piece(el,p){let s=shapeOf(p);for(let [r,c] of s.cells){let a=document.createElement('i');a.dataset.c=p.color;a.style.gridArea=(r+1)+' / '+(c+1);el.append(a)}}
 function draw(){
- $('rotate').textContent='↻ 회전 '+(game.rotations??3);$('rotate').disabled=game.rotations===0
  paint();$('score').textContent=game.score.toLocaleString();$('record').textContent=Math.max(timed?attackBest():getStats().best,game.score).toLocaleString();$('combo').textContent=game.combo?'×'+game.combo:'–'
  $('mode').textContent=timed?'남은 시간':'완성한 줄';if(!timed){$('clock').style.color='';$('clock').textContent=game.lines}
  tray.replaceChildren()
  game.tray.forEach((p,j)=>{let el=document.createElement('button');tray.append(el);el.disabled=!p;if(!p)return
  el.setAttribute('aria-label',(j+1)+'번 블록');piece(el,p);if(!fitsAnywhere(game.board,shapeOf(p)))el.className=turns(p)<=game.rotations?'turnable':'dim';el.classList.toggle('selected',selected===j)
- el.onpointerdown=e=>{if(!active||gesture)return;if(el.classList.contains('dim')&&!game.rotations){$('msg').textContent='이 블록은 지금 놓을 자리가 없어요.';return}
- selected=j;for(let b of tray.children)b.classList.toggle('selected',el===b);$('msg').textContent=turns(p)>0?'방향을 바꾸려면 회전을 눌러요.':'놓을 칸을 누르거나 끌어서 맞춰요.';begin(e,true)}})
+ el.setAttribute('aria-pressed',String(selected===j))
+ function select(){
+   selected=j
+   for(let b of tray.children){b.classList.toggle('selected',el===b);b.setAttribute('aria-pressed',String(el===b))}
+   $('msg').textContent=game.rotations?'같은 블록을 다시 누르면 회전 · 남은 '+game.rotations+'회':'회전 기회 소진 · 빈칸에 놓아 주세요.'
+ }
+ el.onpointerdown=e=>{
+   if(!active||gesture||e.button!==0||!e.isPrimary)return
+   if(el.classList.contains('dim')&&!game.rotations){$('msg').textContent='이 블록은 지금 놓을 자리가 없어요.';return}
+   const repeat=selected===j
+   select();begin(e,true);gesture.repeat=repeat
+ }
+ el.onclick=e=>{if(e.detail===0&&!e.pointerType&&active&&!gesture){if(selected===j)rotateSelected();else select()}}
+ })
 }
 function clear(){float.replaceChildren();gesture=null;paint()}
 function begin(e,fromTray){gesture={id:e.pointerId,x:e.clientX,y:e.clientY,fromTray,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}
@@ -677,11 +688,15 @@ function aim(e,drop){
  if(!timed)updateStats(t=>({...t,best:Math.max(t.best,game.score),lines:t.lines+game.last.lines,bestCombo:Math.max(t.bestCombo,game.maxCombo)}))
  if(game.over)finishRound();else saveRound()
  draw();celebrate()
- if(!hasMoves(game.board,game.tray)&&!game.pending&&!game.over)$('msg').textContent='점선 블록을 골라 회전해 보세요!'
+ if(!hasMoves(game.board,game.tray)&&!game.pending&&!game.over)$('msg').textContent='점선 블록을 선택하고 다시 눌러 회전하세요.'
  tick()
 }
 document.onpointermove=e=>{if(gesture)aim(e,false)}
-document.onpointerup=e=>{if(gesture?.id!==e.pointerId)return;let prev=game;aim(e,true);clear();if(prev!==game)for(let [r,c] of game.last.placed)cells[r*10+c].classList.add('pop')}
+document.onpointerup=e=>{if(gesture?.id!==e.pointerId)return;let prev=game;aim(e,true)
+ const repeat=gesture?.repeat&&!gesture.moved&&tray.children[selected]?.contains(document.elementFromPoint(e.clientX,e.clientY))
+ clear()
+ if(repeat){rotateSelected();return}
+ if(prev!==game&&game.last)for(let [r,c] of game.last.placed)cells[r*10+c].classList.add('pop')}
 document.onpointercancel=clear
 function modal(title,info,go,alt,cancel){
  $('heading').textContent=title;$('info').textContent=info;$('go').textContent=go;$('attack').hidden=!alt;$('attack').textContent=alt||'';$('cancel').hidden=!cancel
@@ -691,7 +706,7 @@ function home(){
  clear();active=false;sync();screen='home'
  let saved=loadSolo(),run=loadAttack()
  if(run&&!secondsLeft(run.end)){start(true,false);return}
- modal('JEWEL LEGEND','가로 또는 세로 한 줄을 채워 보석을 지워요.',saved?'솔로 이어하기 · '+saved.score+'점':'솔로 플레이',run?'타임어택 이어하기':'3분 타임어택')
+ modal('JEWEL LEGEND','가로·세로 줄을 채워 보석을 지워요. 같은 블록을 다시 누르면 90° 회전해요.',saved?'솔로 이어하기 · '+saved.score+'점':'솔로 플레이',run?'타임어택 이어하기':'3분 타임어택')
 }
 function start(t,fresh){
  clear();timed=t;screen='play';let run=t&&!fresh?loadAttack():null
