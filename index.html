@@ -18,9 +18,20 @@ header button{min-height:44px;padding:0 3px;font-size:13px;background:#251944}he
 dialog{padding:25px;background:linear-gradient(#39236a,#170e35);border:1px solid #bf985c}dialog::backdrop{background:#0c0622b8;backdrop-filter:blur(3px)}dialog button{min-height:50px;font-size:16px}dialog p{font-size:14px}dialog svg{width:56px;height:48px}#go{margin-top:4px}
 @media(max-height:720px){main{width:min(95vw,calc(100svh - 246px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}h1{font-size:19px;margin:0 0 4px}nav{padding:3px 0}b{font-size:16px}#board{margin:8px 0}#tray button{height:66px}#msg{margin:4px 0;font-size:11px}header button{font-size:12px}}
 @media(orientation:landscape) and (max-height:600px){main{width:min(95vw,150svh);display:grid;grid-template-columns:88svh 1fr;gap:6px 16px;align-items:center}#board{grid-area:1/1/6/2;margin:0}h1{margin:0}#tray i{width:3svh}#msg{margin:0}header{flex-wrap:wrap}header button{min-width:40%}dialog{max-height:94svh;padding:12px}dialog svg{display:none}}
+
+#rotate{background:linear-gradient(#754790,#452267);border:1px solid #f1bf68;color:#ffe7ac;font-weight:800;flex:1.12}
+#rotate:disabled{opacity:.5}header{gap:4px}header button{font-size:clamp(10px,3vw,13px);white-space:nowrap}
+#tray button.dim.selected{opacity:.88;filter:none}
+#tray button.turnable{border:1px dashed #ffd57f;filter:none;opacity:.8}
+#board{position:relative}
+.shard,.cheer{position:fixed;pointer-events:none;z-index:10;transform:translate(-50%,-50%);color:#fff4b8}
+.shard{background:var(--t);box-shadow:0 0 7px var(--t);clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);width:10px;height:14px}
+.cheer{white-space:nowrap;font-size:clamp(18px,6vw,27px);font-weight:900;text-shadow:0 2px 3px #281044,0 0 10px #251037;letter-spacing:.3px;padding:7px 18px;background:linear-gradient(90deg,transparent,#261048ed 18% 82%,transparent)}
+#msg{white-space:nowrap;font-size:clamp(10px,3vw,13px)}
+@media(orientation:landscape) and (max-height:600px){header button{min-width:0;font-size:10px}#msg{white-space:normal;font-size:11px}}
 </style>
-<main><h1><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg>JEWEL LEGEND</h1><nav><span><small id=mode>남은 시간</small><b id=clock>03:00</b></span><span>점수<b id=score>0</b></span><span>최고 기록<b id=record>0</b></span><span>콤보<b id=combo>–</b></span></nav><div id=board></div><div id=tray></div><p id=msg>블록을 고른 뒤 놓을 위치를 눌러 주세요.</p><header><button id=home>홈</button><button id=music></button><button id=fx></button><button id=reset>다시 시작</button></header></main>
-<div id=float></div><dialog id=box><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg><h2 id=heading>3분 타임어택</h2><p id=info>가로 또는 세로 한 줄을 채워 보석을 지워요.<br>놓을 곳이 없으면 도전이 끝나요.<br>화면을 나가도 시간은 계속 흘러요.</p><button id=go>도전 시작</button><button id=attack>3분 타임어택</button><button id=cancel hidden>계속하기</button></dialog>
+<main><h1><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg>JEWEL LEGEND</h1><nav><span><small id=mode>남은 시간</small><b id=clock>03:00</b></span><span>점수<b id=score>0</b></span><span>최고 기록<b id=record>0</b></span><span>콤보<b id=combo>–</b></span></nav><div id=board></div><div id=tray></div><p id=msg>블록을 고른 뒤 놓을 위치를 눌러 주세요.</p><header><button id=home>홈</button><button id=rotate aria-label="선택한 블록 시계 방향으로 90도 회전">↻ 회전 3</button><button id=music></button><button id=fx></button><button id=reset>다시 시작</button></header></main>
+<div id=float></div><dialog id=box><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg><h2 id=heading>3분 타임어택</h2><p id=info>가로·세로 줄을 채워 보석을 지워요. 한 판에 회전 3회, 부활 1회!<br>놓을 곳이 없으면 도전이 끝나요.<br>화면을 나가도 시간은 계속 흘러요.</p><button id=go>도전 시작</button><button id=attack>3분 타임어택</button><button id=cancel hidden>계속하기</button></dialog>
 <script>
 /**
  * Pure rules for the JEWEL LEGEND block puzzle. No React, no browser APIs:
@@ -131,7 +142,9 @@ const SHAPE_BAG                    = RAW_SHAPES.flatMap((s, i) =>
 const FALLBACK_SHAPE        = { cells: [[0, 0]], w: 1, h: 1 };
 
 function shapeOf(piece       )        {
-  return SHAPES[piece.shape] ?? FALLBACK_SHAPE;
+  let s=SHAPES[piece.shape] ?? FALLBACK_SHAPE
+ for(let i=0;i<((piece.turn||0)&3);i++)s={w:s.h,h:s.w,cells:s.cells.map(([r,c])=>[c,s.h-1-r])}
+ return s;
 }
 
 /** mulberry32: a deterministic generator so one seed always deals the same pieces. */
@@ -561,16 +574,79 @@ const cells=Array.from({length:100},(_,n)=>{let a=document.createElement('i');a.
 function sync(){audio.sync(active&&prefs.music);for(let k of ['music','fx'])$(k).textContent=(k==='music'?'음악 ':'효과음 ')+(prefs[k]?'켜짐':'꺼짐')}
 for(let k of ['music','fx'])$(k).onclick=()=>{prefs[k]=!prefs[k];saveAudio(prefs);sync();if(k==='fx'&&prefs.fx)audio.play([523,659])}
 document.addEventListener('pointerdown',audio.unlock,true)
+
+function turns(p,b=game.board){
+ if(!p)return Infinity
+ for(let n=0;n<4;n++)if(fitsAnywhere(b,shapeOf({...p,turn:((p.turn||0)+n)%4})))return n
+ return Infinity
+}
+function saveRound(){if(timed)saveAttack(game,end,base);else saveSolo(game)}
+function finishRound(){
+ game.over=true;game.pending=false
+ if(timed)saveAttack(game,end,base)
+ else{clearSolo();updateStats(t=>({...t,games:t.games+1}))}
+ tick()
+}
+function rescue(){
+ if(timed&&!secondsLeft(end)){tick();return}
+ let d=dealTray(game.board,game.seed,game.nextId)
+ const one=SHAPES.findIndex(s=>s.cells.length===1)
+ d.tray[0].shape=one
+ game={...game,...d,pending:false,revived:true,combo:0,last:null}
+ screen='play';box.close();selected=-1;saveRound();draw();sync()
+ $('msg').textContent='부활 성공! 작은 블록부터 놓아 보세요.'
+ if(prefs.fx)audio.play([392,523,659,784])
+}
+$('rotate').onclick=()=>{
+ if(!active||gesture||game.pending||!game.rotations)return
+ if(timed&&!secondsLeft(end)){tick();return}
+ const p=game.tray[selected]
+ if(!p){$('msg').textContent='회전할 블록을 먼저 골라 주세요.';return}
+ const q={...p,turn:((p.turn||0)+1)%4}
+ const key=p=>shapeOf(p).cells.map(a=>a.join(',')).sort().join(';')
+ if(key(q)===key(p)){$('msg').textContent='돌려도 같은 모양이에요. 횟수는 그대로예요.';return}
+ const tray=game.tray.slice();tray[selected]=q
+ if(!tray.some(t=>turns(t)<game.rotations)){$('msg').textContent='마지막으로 놓을 수 있는 방향이에요.';return}
+ game.tray=tray;game.rotations--;saveRound();draw()
+ $('msg').textContent='90° 회전 · 남은 기회 '+game.rotations+'회'
+ if(prefs.fx)audio.play([440,587])
+}
+function celebrate(){
+ let {lines,cleared,gained}=game.last,n=game.combo
+ $('msg').textContent=(lines?lines+'줄 완성'+(n>1?' · '+n+'콤보':'')+'  ':'')+'+'+gained+'점'
+ if(prefs.fx){
+ const rise=Math.pow(2,Math.min(10,Math.max(0,n-1))/12)
+ audio.play(lines?[392,494,587,784,988,1175,1568].slice(0,Math.min(7,3+lines+(n>1?1:0))).map(h=>h*rise):[330])
+ if(lines&&navigator.vibrate)try{navigator.vibrate(lines>1?[18,25,28]:15)}catch{}
+ }
+ if(!lines||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const rect=board.getBoundingClientRect()
+ function effect(cls,x,y,frames,ms,text='',color='gold'){
+ let a=document.createElement('span');a.className=cls;a.textContent=text
+ a.style.left=x+'px';a.style.top=y+'px';a.style.setProperty('--t',color);document.body.append(a)
+ const anim=a.animate(frames,{duration:ms,easing:'ease-out',fill:'forwards'});anim.onfinish=()=>a.remove()
+ }
+ for(const cell of cleared.slice(0,45)){
+ let a=cells[cell.r*10+cell.c].getBoundingClientRect()
+ for(let k=0;k<3;k++){
+ const dx=Math.round(Math.random()*96-48),dy=Math.round(Math.random()*82-65)
+ effect('shard',a.left+a.width/2,a.top+a.height/2,[{opacity:1,transform:'translate(-50%,-50%) scale(1.3)'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) rotate(210deg) scale(.2)'}],410+Math.random()*240,'',k===0?'#fff6bf':['','#6dfaff','#ff71ab','#74ffbc','#ffd367','#da9bff'][cell.color])
+ }}
+ document.querySelectorAll('.cheer').forEach(a=>a.remove())
+ let title=lines>=3?'Amazing!':lines===2?'Excellent!':n>1?'Combo!':'Nice!'
+ effect('cheer',rect.left+rect.width/2,rect.top+rect.height*.45,[{opacity:0,transform:'translate(-50%,0) scale(.6)'},{opacity:1,offset:.2},{opacity:1,offset:.68},{opacity:0,transform:'translate(-50%,-54px) scale(1.08)'}],950,title+(n>1?'  ×'+n:''))
+}
 function paint(){cells.forEach((a,n)=>{a.dataset.c=game.board[Math.floor(n/10)][n%10];a.className=''})}
 function piece(el,p){let s=shapeOf(p);for(let [r,c] of s.cells){let a=document.createElement('i');a.dataset.c=p.color;a.style.gridArea=(r+1)+' / '+(c+1);el.append(a)}}
 function draw(){
+ $('rotate').textContent='↻ 회전 '+(game.rotations??3);$('rotate').disabled=game.rotations===0
  paint();$('score').textContent=game.score.toLocaleString();$('record').textContent=Math.max(timed?attackBest():getStats().best,game.score).toLocaleString();$('combo').textContent=game.combo?'×'+game.combo:'–'
  $('mode').textContent=timed?'남은 시간':'완성한 줄';if(!timed){$('clock').style.color='';$('clock').textContent=game.lines}
  tray.replaceChildren()
  game.tray.forEach((p,j)=>{let el=document.createElement('button');tray.append(el);el.disabled=!p;if(!p)return
- el.setAttribute('aria-label',(j+1)+'번 블록');piece(el,p);if(!fitsAnywhere(game.board,shapeOf(p)))el.className='dim'
- el.onpointerdown=e=>{if(!active||gesture)return;if(el.classList.contains('dim')){$('msg').textContent='이 블록은 지금 놓을 자리가 없어요.';return}
- selected=j;for(let b of tray.children)b.classList.toggle('selected',el===b);$('msg').textContent='놓을 칸을 누르거나, 끌어서 위치를 맞춰요.';begin(e,true)}})
+ el.setAttribute('aria-label',(j+1)+'번 블록');piece(el,p);if(!fitsAnywhere(game.board,shapeOf(p)))el.className=turns(p)<=game.rotations?'turnable':'dim';el.classList.toggle('selected',selected===j)
+ el.onpointerdown=e=>{if(!active||gesture)return;if(el.classList.contains('dim')&&!game.rotations){$('msg').textContent='이 블록은 지금 놓을 자리가 없어요.';return}
+ selected=j;for(let b of tray.children)b.classList.toggle('selected',el===b);$('msg').textContent=turns(p)>0?'방향을 바꾸려면 회전을 눌러요.':'놓을 칸을 누르거나 끌어서 맞춰요.';begin(e,true)}})
 }
 function clear(){float.replaceChildren();gesture=null;paint()}
 function begin(e,fromTray){gesture={id:e.pointerId,x:e.clientX,y:e.clientY,fromTray,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}
@@ -593,12 +669,16 @@ function aim(e,drop){
  if(ok){let l=previewLines(game.board,s,r,c);cells.forEach((el,i)=>{if(l.rows.includes(Math.floor(i/10))||l.cols.includes(i%10))el.classList.add('line')})}return}
  if(!ok){$('msg').textContent='겹치지 않는 빈칸에 놓아 주세요.';return}
  if(timed&&!secondsLeft(end)){tick();return}
- game=placePiece(game,selected,r,c);selected=-1
- if(timed)saveAttack(game,end,base)
- else {updateStats(t=>({...t,best:Math.max(t.best,game.score),lines:t.lines+game.last.lines,bestCombo:Math.max(t.bestCombo,game.maxCombo),games:t.games+Number(game.over)}));if(game.over)clearSolo();else saveSolo(game)}
- $('msg').textContent=(game.last.lines?game.last.lines+'줄 완성!  ':'')+'+'+game.last.gained+'점'
- if(prefs.fx)audio.play(game.last.lines?[392,523,659]:[330])
- draw();tick()
+
+ const old=game
+ game={...placePiece(game,selected,r,c),rotations:old.rotations,revived:old.revived,initialBest:base};selected=-1
+ if(game.over&&game.tray.some(p=>turns(p)<=game.rotations))game.over=false
+ if(game.over&&!game.revived){game.pending=true;game.over=false}
+ if(!timed)updateStats(t=>({...t,best:Math.max(t.best,game.score),lines:t.lines+game.last.lines,bestCombo:Math.max(t.bestCombo,game.maxCombo)}))
+ if(game.over)finishRound();else saveRound()
+ draw();celebrate()
+ if(!hasMoves(game.board,game.tray)&&!game.pending&&!game.over)$('msg').textContent='점선 블록을 골라 회전해 보세요!'
+ tick()
 }
 document.onpointermove=e=>{if(gesture)aim(e,false)}
 document.onpointerup=e=>{if(gesture?.id!==e.pointerId)return;let prev=game;aim(e,true);clear();if(prev!==game)for(let [r,c] of game.last.placed)cells[r*10+c].classList.add('pop')}
@@ -617,6 +697,7 @@ function start(t,fresh){
  clear();timed=t;screen='play';let run=t&&!fresh?loadAttack():null
  base=run?.initialBest??(t?attackBest():getStats().best)
  game=run?.state??(!t&&!fresh?loadSolo():null)??createGame(randomSeed())
+ game.rotations??=3;game.revived??=false;base=game.initialBest??base;game.initialBest=base
  end=t?(run?.end??Date.now()+duration):0
  if(t&&!run)saveAttack(game,end,base);if(!t)saveSolo(game)
  lastSec=181;active=true;selected=-1;box.close();$('msg').textContent=hint;draw();sync();tick()
@@ -626,15 +707,20 @@ function tick(){
  let t=timed?secondsLeft(end):180
  if(timed){$('clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');$('clock').style.color=t<=10?'#ff789c':'#ffdf88'
  if(t<=10&&lastSec!==t&&prefs.fx)audio.play(t?[740]:[659,523,392,262]);lastSec=t}
+ if(t&&game.pending){
+ if(screen!=='rescue'){screen='rescue';modal('한 번 더 할까요?',game.score+'점 · 블록 3개를 바꿔 이어갈 수 있어요.'+(timed?' 시간은 계속 흘러요.':''),'무료 부활 · 1회','여기서 끝내기')}
+ if(timed)$('heading').textContent='부활 기회 · '+$('clock').textContent
+ return
+ }
  if(t&& !game.over)return
  active=false;clear();sync();if(timed&&loadAttack()?.end===end)saveAttack(game,end,base)
  screen='done';modal(t?'게임 종료':'시간 종료!',(game.score>base?'새 최고 기록!  ':'')+game.score+'점 · '+game.lines+'줄 완성','다시 도전하기','홈으로')
 }
-$('go').onclick=()=>screen==='home'?start(false,false):start(screen==='intro'||timed,true)
-$('attack').onclick=()=>{if(screen!=='home'){home();return}if(loadAttack()){start(true,false);return}screen='intro';modal('3분 타임어택','시작 후 화면을 나가도 시간은 흘러요. 놓을 자리가 없으면 도전이 끝나요.','도전 시작','홈으로')}
+$('go').onclick=()=>screen==='rescue'?rescue():screen==='home'?start(false,false):start(screen==='intro'||timed,true)
+$('attack').onclick=()=>{if(screen==='rescue'){finishRound();return}if(screen!=='home'){home();return}if(loadAttack()){start(true,false);return}screen='intro';modal('3분 타임어택','시작 후 화면을 나가도 시간은 흘러요. 놓을 자리가 없으면 도전이 끝나요.','도전 시작','홈으로')}
 $('home').onclick=home
 $('reset').onclick=()=>{clear();screen='reset';modal('다시 시작할까요?',timed?'현재 도전이 끝나요. 최고 기록은 유지돼요.':'현재 보드가 초기화돼요. 최고 기록은 유지돼요.','새 게임 시작',null,true)}
 $('cancel').onclick=()=>{screen='play';box.close()}
-box.oncancel=e=>{if(!active)e.preventDefault()}
+box.oncancel=e=>{if(!active||game.pending)e.preventDefault()}
 draw();home();setInterval(tick,150);document.onvisibilitychange=()=>{clear();tick();sync()}
 </script></html>
