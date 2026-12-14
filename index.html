@@ -1,0 +1,640 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,viewport-fit=cover"><title>JEWEL LEGEND</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;user-select:none}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#492387,transparent 58%),linear-gradient(#180d40,#08061e);color:#efe6ff;font:bold 14px system-ui;min-height:100dvh;text-align:center;display:grid;place-items:center}main{width:min(94vw,480px,min(60dvh,calc(100dvh - 330px)));padding:12px 0}h1{font:900 clamp(22px,6vw,34px) Georgia;letter-spacing:1px;color:#ffdf88;text-shadow:0 3px #884019,0 0 21px #faab5177;margin:4px 0 14px}button{cursor:pointer;font:inherit;color:inherit;background:linear-gradient(#482980,#251447);border:1px solid #835ec0;border-radius:13px;min-height:42px;padding:5px 11px}button:active{transform:scale(.96)}nav,#tray,header{display:flex;gap:7px;align-items:center;justify-content:space-between}nav>*{flex:1}b{display:block;font-size:21px;color:#ffde8b}nav{background:#130c36aa;border:1px solid #8961bf77;border-radius:15px;padding:8px 0;font-size:12px;color:#c9b2ec}#board{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:1;background:#0c0625;border:2px solid #efc176;border-radius:16px;padding:6px;gap:2px;margin:10px 0;box-shadow:0 0 0 3px #603879,0 10px 30px #06001388;touch-action:none}i{display:block;border-radius:13%;background:#261b4a;box-shadow:inset 0 1px 2px #07021e}i[data-c="1"]{--h:210}i[data-c="2"]{--h:345}i[data-c="3"]{--h:158}i[data-c="4"]{--h:40}i[data-c="5"]{--h:282}i[data-c]:not([data-c="0"]){background:linear-gradient(135deg,#fff9,transparent 32%),conic-gradient(from 45deg,#0001,#0007 25%,#0005 50%,#fff4 75%,#fff9),hsl(var(--h) 94% 53%);position:relative;box-shadow:inset 0 0 0 1px #fffa}i[data-c]:not([data-c="0"]):after{content:"";position:absolute;inset:18%;background:linear-gradient(135deg,#fff6,transparent 52%),hsl(var(--h) 94% 53%);border-radius:19%}#tray button{height:min(11dvh,89px);flex:1;display:grid;place-content:center;gap:1px;touch-action:none}#tray i{width:min(3.8vw,1.85dvh);aspect-ratio:1}#tray .selected{outline:2px solid #ffda74;background:#563396}p{color:#d9c6ff;font-size:13px;line-height:1.7}dialog{color:white;background:linear-gradient(145deg,#45257c,#180d38);border:2px solid #d8a454;border-radius:26px;width:min(88vw,355px);padding:28px;box-shadow:0 18px 70px #0b001e}dialog::backdrop{background:#08031dbb;backdrop-filter:blur(4px)}h2{color:#ffe39a;font-size:27px;margin:10px auto}dialog button{width:100%;margin-top:10px}#go{background:linear-gradient(#ffec9e,#efa735);color:#492318;border:1px solid #fff1ac;font-size:18px;height:54px}header{margin-top:10px}header button{font-size:12px;flex:1}#clock{font-variant-numeric:tabular-nums}.ghost{opacity:.64}
+@media(max-height:800px){main{width:min(94vw,55dvh);padding:3px 0}h1{font-size:20px;margin:3px}p{margin:4px}nav{padding:2px}header{margin:2px}} 
+body{min-height:100svh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% 0%,#48297e,transparent 69%),linear-gradient(#190e3b,#0b0722);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{width:min(95vw,470px,calc(100svh - 310px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));padding:4px 0}
+h1{display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(20px,6.7vw,31px);margin:0 0 10px;letter-spacing:1.5px}
+nav{background:#180f36;border-color:#624999;border-radius:16px;padding:8px 0}
+nav span+span{border-left:1px solid #574674}b{font-size:20px;color:#fff;margin-top:3px}#record{color:#ffe195}
+#board{background:#0c0921;gap:2px;border-color:#e4b764;margin:13px 0;padding:6px}
+i{background:#261e47;box-shadow:inset 0 1px 3px #0b071f,inset 0 -1px #58487b44}
+i[data-c]:not([data-c="0"]):after{box-shadow:inset 1px 1px 1px #fffa,inset -1px -1px 2px #0004}
+#tray button{height:clamp(70px,11svh,96px);border-radius:16px;background:#241846;border-color:#514078}#tray button:disabled{opacity:.45}#tray button.dim{filter:grayscale(1);opacity:.45}#tray i{width:min(4.5vw,1.9svh);aspect-ratio:1}#tray button.selected{background:#44306c;box-shadow:0 0 12px #ffce6633}#msg{margin:8px 0;min-height:22px;font-size:12px}
+header button{min-height:44px;padding:0 3px;font-size:13px;background:#251944}header{margin:0}
+#float{position:fixed;pointer-events:none;display:grid;z-index:5;gap:2px;filter:drop-shadow(0 6px 6px #04001799)}
+#board .ghost{opacity:.82;outline:2px solid #fff}#board .line{box-shadow:inset 0 0 0 2px #ffed82;filter:brightness(1.45)}#board .bad{outline:2px solid #ff6392;opacity:.75}
+#board .pop{animation:pop .29s ease-out}@keyframes pop{50%{transform:scale(.8);filter:brightness(1.8)}}
+dialog{padding:25px;background:linear-gradient(#39236a,#170e35);border:1px solid #bf985c}dialog::backdrop{background:#0c0622b8;backdrop-filter:blur(3px)}dialog button{min-height:50px;font-size:16px}dialog p{font-size:14px}dialog svg{width:56px;height:48px}#go{margin-top:4px}
+@media(max-height:720px){main{width:min(95vw,calc(100svh - 246px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}h1{font-size:19px;margin:0 0 4px}nav{padding:3px 0}b{font-size:16px}#board{margin:8px 0}#tray button{height:66px}#msg{margin:4px 0;font-size:11px}header button{font-size:12px}}
+@media(orientation:landscape) and (max-height:600px){main{width:min(95vw,150svh);display:grid;grid-template-columns:88svh 1fr;gap:6px 16px;align-items:center}#board{grid-area:1/1/6/2;margin:0}h1{margin:0}#tray i{width:3svh}#msg{margin:0}header{flex-wrap:wrap}header button{min-width:40%}dialog{max-height:94svh;padding:12px}dialog svg{display:none}}
+</style>
+<main><h1><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg>JEWEL LEGEND</h1><nav><span><small id=mode>남은 시간</small><b id=clock>03:00</b></span><span>점수<b id=score>0</b></span><span>최고 기록<b id=record>0</b></span><span>콤보<b id=combo>–</b></span></nav><div id=board></div><div id=tray></div><p id=msg>블록을 고른 뒤 놓을 위치를 눌러 주세요.</p><header><button id=home>홈</button><button id=music></button><button id=fx></button><button id=reset>다시 시작</button></header></main>
+<div id=float></div><dialog id=box><svg width="30" height="27" viewBox="0 0 60 50" aria-hidden="true"><path fill="#f3c054" d="M0 16 12 1H48L60 16 30 49Z"/><path fill="#fff1bd" d="M0 16 12 1 19 16 30 1 41 16 48 1 60 16Z"/><path fill="#fff8d6" d="M19 16 30 1 41 16Z"/><path fill="#d7881e" d="M0 16H19L30 49 41 16H60L30 49Z"/></svg><h2 id=heading>3분 타임어택</h2><p id=info>가로 또는 세로 한 줄을 채워 보석을 지워요.<br>놓을 곳이 없으면 도전이 끝나요.<br>화면을 나가도 시간은 계속 흘러요.</p><button id=go>도전 시작</button><button id=attack>3분 타임어택</button><button id=cancel hidden>계속하기</button></dialog>
+<script>
+/**
+ * Pure rules for the JEWEL LEGEND block puzzle. No React, no browser APIs:
+ * every function takes state in and returns new state, so the same module can
+ * later run on a server for authoritative score validation.
+ */
+
+const SIZE = 10;
+const GEM_COLORS = 5;
+const TRAY_SIZE = 3;
+
+/** 0 is empty; 1..GEM_COLORS is a gem colour. */
+                               
+
+                        
+                                                
+            
+            
+ 
+
+                        
+             
+                
+                
+ 
+
+                              
+            
+            
+                
+ 
+
+                           
+             
+                 
+                
+                
+                             
+                         
+ 
+
+                            
+               
+                         
+                
+                
+                   
+                
+                
+               
+                 
+                
+                        
+ 
+
+const RAW_SHAPES                                       = [
+  { rows: ["X"], weight: 2 },
+  { rows: ["XX"], weight: 3 },
+  { rows: ["X", "X"], weight: 3 },
+  { rows: ["XXX"], weight: 3 },
+  { rows: ["X", "X", "X"], weight: 3 },
+  { rows: ["XXXX"], weight: 2 },
+  { rows: ["X", "X", "X", "X"], weight: 2 },
+  { rows: ["XXXXX"], weight: 1 },
+  { rows: ["X", "X", "X", "X", "X"], weight: 1 },
+  { rows: ["XX", "XX"], weight: 3 },
+  { rows: ["XXX", "XXX", "XXX"], weight: 1 },
+  { rows: ["XX", "X."], weight: 2 },
+  { rows: ["XX", ".X"], weight: 2 },
+  { rows: ["X.", "XX"], weight: 2 },
+  { rows: [".X", "XX"], weight: 2 },
+  { rows: ["XXX", "X..", "X.."], weight: 1 },
+  { rows: ["XXX", "..X", "..X"], weight: 1 },
+  { rows: ["X..", "X..", "XXX"], weight: 1 },
+  { rows: ["..X", "..X", "XXX"], weight: 1 },
+  { rows: ["XXX", ".X."], weight: 1 },
+  { rows: [".X.", "XXX"], weight: 1 },
+  { rows: ["X.", "XX", "X."], weight: 1 },
+  { rows: [".X", "XX", ".X"], weight: 1 },
+  { rows: ["XX.", ".XX"], weight: 1 },
+  { rows: [".XX", "XX."], weight: 1 },
+  { rows: ["X.", "XX", ".X"], weight: 1 },
+  { rows: [".X", "XX", "X."], weight: 1 },
+  { rows: ["X.", "X.", "XX"], weight: 1 },
+  { rows: [".X", ".X", "XX"], weight: 1 },
+  { rows: ["XXX", "X.."], weight: 1 },
+  { rows: ["XXX", "..X"], weight: 1 },
+];
+
+function parseShape(rows          )        {
+  const cells                     = [];
+  let w = 0;
+  rows.forEach((row, r) => {
+    w = Math.max(w, row.length);
+    [...row].forEach((ch, c) => {
+      if (ch === "X") cells.push([r, c]);
+    });
+  });
+  return { cells, w, h: rows.length };
+}
+
+const SHAPES                   = RAW_SHAPES.map((s) => parseShape(s.rows));
+
+const SHAPE_BAG                    = RAW_SHAPES.flatMap((s, i) =>
+  Array.from({ length: s.weight }, () => i),
+);
+
+const FALLBACK_SHAPE        = { cells: [[0, 0]], w: 1, h: 1 };
+
+function shapeOf(piece       )        {
+  return SHAPES[piece.shape] ?? FALLBACK_SHAPE;
+}
+
+/** mulberry32: a deterministic generator so one seed always deals the same pieces. */
+function nextRandom(seed        )                                  {
+  const next = (seed + 0x6d2b79f5) >>> 0;
+  let t = next;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return { value: ((t ^ (t >>> 14)) >>> 0) / 4294967296, seed: next };
+}
+
+function seedFromText(text        )         {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function emptyBoard()        {
+  return Array.from({ length: SIZE }, () => Array.from({ length: SIZE }, () => 0));
+}
+
+function canPlace(board       , shape       , r        , c        )          {
+  for (const [dr, dc] of shape.cells) {
+    const rr = r + dr;
+    const cc = c + dc;
+    if (rr < 0 || cc < 0 || rr >= SIZE || cc >= SIZE) return false;
+    if (board[rr]?.[cc] !== 0) return false;
+  }
+  return true;
+}
+
+function fitsAnywhere(board       , shape       )          {
+  for (let r = 0; r <= SIZE - shape.h; r++) {
+    for (let c = 0; c <= SIZE - shape.w; c++) {
+      if (canPlace(board, shape, r, c)) return true;
+    }
+  }
+  return false;
+}
+
+function hasMoves(board       , tray                  )          {
+  return tray.some((p) => p !== null && fitsAnywhere(board, shapeOf(p)));
+}
+
+/** Rows and columns that are completely filled. */
+function fullLines(board       )                                     {
+  const rows           = [];
+  const cols           = [];
+  for (let i = 0; i < SIZE; i++) {
+    if (board[i]?.every((v) => v !== 0)) rows.push(i);
+    let colFull = true;
+    for (let r = 0; r < SIZE; r++) {
+      if (board[r]?.[i] === 0) {
+        colFull = false;
+        break;
+      }
+    }
+    if (colFull) cols.push(i);
+  }
+  return { rows, cols };
+}
+
+/** Lines that would be completed by placing the shape; empty when it does not fit. */
+function previewLines(
+  board       ,
+  shape       ,
+  r        ,
+  c        ,
+)                                     {
+  if (!canPlace(board, shape, r, c)) return { rows: [], cols: [] };
+  const copy = board.map((row) => [...row]);
+  for (const [dr, dc] of shape.cells) {
+    const row = copy[r + dr];
+    if (row) row[c + dc] = 1;
+  }
+  return fullLines(copy);
+}
+
+/** 1 line 100, 2 lines 300, 3 lines 600, ... */
+function lineBonus(lines        )         {
+  return (100 * lines * (lines + 1)) / 2;
+}
+
+function dealTray(
+  board       ,
+  seedIn        ,
+  nextIdIn        ,
+)                                                  {
+  let seed = seedIn;
+  let tray          = [];
+  // Re-deal a few times so a fresh tray is never dead on arrival while a fit exists.
+  for (let attempt = 0; attempt < 24; attempt++) {
+    tray = [];
+    for (let i = 0; i < TRAY_SIZE; i++) {
+      const a = nextRandom(seed);
+      const b = nextRandom(a.seed);
+      seed = b.seed;
+      const shape = SHAPE_BAG[Math.floor(a.value * SHAPE_BAG.length)] ?? 0;
+      const color = 1 + Math.floor(b.value * GEM_COLORS);
+      tray.push({ id: nextIdIn + i, shape, color });
+    }
+    if (hasMoves(board, tray)) break;
+  }
+  return { tray, seed, nextId: nextIdIn + TRAY_SIZE };
+}
+
+function createGame(seed        )            {
+  const board = emptyBoard();
+  const dealt = dealTray(board, seed >>> 0, 1);
+  return {
+    board,
+    tray: dealt.tray,
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    lines: 0,
+    moves: 0,
+    seed: dealt.seed,
+    nextId: dealt.nextId,
+    over: false,
+    last: null,
+  };
+}
+
+/**
+ * Places tray piece `index` with its top-left at (r, c).
+ * Returns the next state, or null when the move is not allowed.
+ */
+function placePiece(
+  state           ,
+  index        ,
+  r        ,
+  c        ,
+)                   {
+  if (state.over) return null;
+  const piece = state.tray[index];
+  if (!piece) return null;
+  const shape = shapeOf(piece);
+  if (!canPlace(state.board, shape, r, c)) return null;
+
+  const board = state.board.map((row) => [...row]);
+  const placed                     = [];
+  for (const [dr, dc] of shape.cells) {
+    const row = board[r + dr];
+    if (row) row[c + dc] = piece.color;
+    placed.push([r + dr, c + dc]);
+  }
+
+  const { rows, cols } = fullLines(board);
+  const cleared                = [];
+  const seen = new Set        ();
+  const mark = (rr        , cc        ) => {
+    const key = rr * SIZE + cc;
+    if (seen.has(key)) return;
+    seen.add(key);
+    cleared.push({ r: rr, c: cc, color: board[rr]?.[cc] ?? 0 });
+  };
+  for (const rr of rows) for (let cc = 0; cc < SIZE; cc++) mark(rr, cc);
+  for (const cc of cols) for (let rr = 0; rr < SIZE; rr++) mark(rr, cc);
+  for (const cell of cleared) {
+    const row = board[cell.r];
+    if (row) row[cell.c] = 0;
+  }
+
+  const lines = rows.length + cols.length;
+  const combo = lines > 0 ? state.combo + 1 : 0;
+  const gained = shape.cells.length + lineBonus(lines) * combo;
+
+  let tray                   = state.tray.map((p, i) => (i === index ? null : p));
+  let seed = state.seed;
+  let nextId = state.nextId;
+  if (tray.every((p) => p === null)) {
+    const dealt = dealTray(board, seed, nextId);
+    tray = dealt.tray;
+    seed = dealt.seed;
+    nextId = dealt.nextId;
+  }
+
+  const moves = state.moves + 1;
+  return {
+    board,
+    tray,
+    score: state.score + gained,
+    combo,
+    maxCombo: Math.max(state.maxCombo, combo),
+    lines: state.lines + lines,
+    moves,
+    seed,
+    nextId,
+    over: !hasMoves(board, tray),
+    last: { id: moves, gained, lines, combo, placed, cleared },
+  };
+}
+
+
+
+/** Device-local records. Call only in the browser (effects, handlers, ClientOnly children). */
+
+const STATS_KEY = "jewel-legend:stats:v1";
+const SOLO_KEY = "jewel-legend:solo:v1";
+
+                        
+               
+                
+                
+                    
+                      
+                     
+ 
+
+const EMPTY_STATS        = {
+  best: 0,
+  games: 0,
+  lines: 0,
+  bestCombo: 0,
+  versusGames: 0,
+  versusBest: 0,
+};
+
+function read(key        )          {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw === null ? null : (JSON.parse(raw)           );
+  } catch {
+    return null;
+  }
+}
+
+function write(key        , value         )       {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Private mode or a full quota: the game still runs, it just won't remember.
+  }
+}
+
+function isRecord(v         )                               {
+  return typeof v === "object" && v !== null;
+}
+
+function num(v         )         {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+}
+
+function getStats()        {
+  const raw = read(STATS_KEY);
+  if (!isRecord(raw)) return { ...EMPTY_STATS };
+  return {
+    best: num(raw["best"]),
+    games: num(raw["games"]),
+    lines: num(raw["lines"]),
+    bestCombo: num(raw["bestCombo"]),
+    versusGames: num(raw["versusGames"]),
+    versusBest: num(raw["versusBest"]),
+  };
+}
+
+function updateStats(change                         )        {
+  const next = change(getStats());
+  write(STATS_KEY, next);
+  return next;
+}
+
+function isPiece(v         )          {
+  if (v === null) return true;
+  if (!isRecord(v)) return false;
+  const shape = v["shape"];
+  const color = v["color"];
+  return (
+    typeof v["id"] === "number" &&
+    typeof shape === "number" &&
+    Number.isInteger(shape) &&
+    shape >= 0 &&
+    shape < SHAPES.length &&
+    typeof color === "number" &&
+    Number.isInteger(color) &&
+    color >= 1 &&
+    color <= GEM_COLORS
+  );
+}
+
+function isGameState(v         )                 {
+  if (!isRecord(v)) return false;
+  const board = v["board"];
+  const tray = v["tray"];
+  if (!Array.isArray(board) || board.length !== SIZE) return false;
+  for (const row of board) {
+    if (!Array.isArray(row) || row.length !== SIZE) return false;
+    for (const cell of row) {
+      if (typeof cell !== "number" || !Number.isInteger(cell) || cell < 0 || cell > GEM_COLORS)
+        return false;
+    }
+  }
+  if (!Array.isArray(tray) || tray.length !== TRAY_SIZE || !tray.every(isPiece)) return false;
+  return (
+    ["score", "combo", "maxCombo", "lines", "moves", "seed", "nextId"].every(
+      (k) => typeof v[k] === "number" && Number.isFinite(v[k]),
+    ) && v["over"] === false
+  );
+}
+
+function loadSolo()                   {
+  const raw = read(SOLO_KEY);
+  if (!isGameState(raw)) return null;
+  // The last-move effects are only for the moment they happen.
+  return { ...raw, last: null };
+}
+
+function saveSolo(state           )       {
+  write(SOLO_KEY, state);
+}
+
+function clearSolo()       {
+  try {
+    window.localStorage.removeItem(SOLO_KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}
+
+function randomSeed()         {
+  const buf = new Uint32Array(1);
+  window.crypto.getRandomValues(buf);
+  return buf[0] ?? Date.now() >>> 0;
+}
+
+const ATTACK = 'jewel-legend:attack:v1';
+const AUDIO = 'jewel-legend:audio:v1';
+const duration = 180000;
+function secondsLeft(end        , now = Date.now()) {
+  return Math.max(0, Math.min(180, Math.ceil((end - now) / 1000)));
+}
+function attackBest() { return num(read(ATTACK + ':best')); }
+function saveAttack(state           , end        , initialBest = attackBest()) {
+  if (state.score > attackBest()) write(ATTACK + ':best', state.score);
+  write(ATTACK, state.over || !secondsLeft(end) ? null : { state, end, initialBest });
+}
+function loadAttack() {
+  const data = read(ATTACK);
+  if (!isRecord(data) || !isGameState(data.state)) return null;
+  const end = num(data.end);
+  if (!end || end > Date.now() + duration) return null;
+  return { state: { ...data.state, last: null }, end, initialBest: num(data.initialBest ?? attackBest()) };
+}
+function audioSettings() {
+  const data = read(AUDIO);
+  return { music: !isRecord(data) || data.music !== false, fx: !isRecord(data) || data.fx !== false };
+}
+function saveAudio(settings                                  ) { write(AUDIO, settings); }
+function arcade() {
+  let context                          ;
+  let track                                   ;
+  let buffer                         ;
+  let enabled = false;
+  function compose(ctx              ) {
+    const step = 0.15625;
+    const out = ctx.createBuffer(1, Math.round(ctx.sampleRate * step * 256), ctx.sampleRate);
+    const data = out.getChannelData(0);
+    const bass = [45,41,48,43,45,41,38,40,41,43,40,45,38,43,48,40];
+    const melody = [
+      [76,72,71,69,72,76,79,76], [77,76,72,69,72,74,76,72],
+      [67,72,76,79,81,79,76,72], [71,74,79,76,74,71,67,0],
+      [69,72,76,81,79,76,72,71], [69,72,77,76,72,69,67,0],
+      [65,69,74,77,76,74,72,69], [68,71,76,74,71,68,71,0],
+      [72,77,81,79,77,76,72,69], [71,74,79,81,79,74,71,67],
+      [67,71,76,79,76,74,71,0], [72,76,81,79,76,72,71,69],
+      [74,77,76,72,69,65,69,72], [74,79,77,74,71,67,71,74],
+      [76,79,84,79,76,72,67,0], [71,76,74,71,68,64,68,71],
+    ];
+    function note(pos        , pitch        , length        , volume        , low = false) {
+      if (!pitch) return;
+      const start = Math.round(pos * step * ctx.sampleRate);
+      const hz = 440 * 2 ** ((pitch - 69) / 12);
+      for (let i=0; i<length * ctx.sampleRate && i+start<data.length; i++) {
+        const t=i/ctx.sampleRate;
+        const x=2*Math.PI*hz*t;
+        const wave = low ? Math.asin(Math.sin(x))*0.62 : Math.sin(x)+0.21*Math.sin(3*x)+0.08*Math.sin(5*x);
+        data[start+i] += volume * wave * Math.min(1,t*160) * (1-t/length)**2;
+      }
+    }
+    melody.forEach((bar,b)=>{
+      bar.forEach((p,i)=>note(b*16+[0,3,4,6,8,10,12,15][i],p,0.34,0.052));
+      for(let i=0;i<4;i++) {
+        note(b*16+i*4,bass[b]+[0,12,7,12][i],0.49,0.064,true);
+        note(b*16+i*4+2,bass[b]+19,0.16,0.025);
+      }
+    });
+    return out;
+  }
+  function sync(music         ) {
+    enabled = music;
+    if (!music || document.hidden) { track?.stop(); track=undefined; return; }
+    if (!context || track) return;
+    buffer ??= compose(context);
+    track=context.createBufferSource(); track.buffer=buffer; track.loop=true;
+    track.connect(context.destination); track.start();
+  }
+  function unlock() {
+    try {
+      context ??= new AudioContext();
+      if (context.state !== 'running') void context.resume().catch(()=>{});
+      sync(enabled);
+    } catch { /* Gameplay remains available without audio. */ }
+  }
+  function play(notes          ) {
+    const ctx=context;
+    if (!ctx || document.hidden || ctx.state!=='running') return;
+    notes.forEach((hz,i)=>{
+      const start=ctx.currentTime+i*0.078;
+      const tone=ctx.createOscillator(), gain=ctx.createGain();
+      tone.type='triangle'; tone.frequency.value=hz;
+      gain.gain.setValueAtTime(0,start); gain.gain.linearRampToValueAtTime(0.10,start+0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+0.22);
+      tone.connect(gain).connect(ctx.destination); tone.start(start); tone.stop(start+0.23);
+    });
+  }
+  return { unlock, sync, play, close(){sync(false); void context?.close().catch(()=>{}); context=undefined;} };
+}
+
+const $=id=>document.getElementById(id), board=$('board'),tray=$('tray'),box=$('box'),audio=arcade(),prefs=audioSettings()
+let game=createGame(randomSeed()),timed=false,active=false,base=0,end=0,selected=-1,lastSec=181,gesture=null,screen='home'
+const float=$('float'),hint='블록을 끌거나, 블록을 고른 뒤 보드를 눌러요.'
+const cells=Array.from({length:100},(_,n)=>{let a=document.createElement('i');a.dataset.n=n;board.append(a);return a})
+function sync(){audio.sync(active&&prefs.music);for(let k of ['music','fx'])$(k).textContent=(k==='music'?'음악 ':'효과음 ')+(prefs[k]?'켜짐':'꺼짐')}
+for(let k of ['music','fx'])$(k).onclick=()=>{prefs[k]=!prefs[k];saveAudio(prefs);sync();if(k==='fx'&&prefs.fx)audio.play([523,659])}
+document.addEventListener('pointerdown',audio.unlock,true)
+function paint(){cells.forEach((a,n)=>{a.dataset.c=game.board[Math.floor(n/10)][n%10];a.className=''})}
+function piece(el,p){let s=shapeOf(p);for(let [r,c] of s.cells){let a=document.createElement('i');a.dataset.c=p.color;a.style.gridArea=(r+1)+' / '+(c+1);el.append(a)}}
+function draw(){
+ paint();$('score').textContent=game.score.toLocaleString();$('record').textContent=Math.max(timed?attackBest():getStats().best,game.score).toLocaleString();$('combo').textContent=game.combo?'×'+game.combo:'–'
+ $('mode').textContent=timed?'남은 시간':'완성한 줄';if(!timed){$('clock').style.color='';$('clock').textContent=game.lines}
+ tray.replaceChildren()
+ game.tray.forEach((p,j)=>{let el=document.createElement('button');tray.append(el);el.disabled=!p;if(!p)return
+ el.setAttribute('aria-label',(j+1)+'번 블록');piece(el,p);if(!fitsAnywhere(game.board,shapeOf(p)))el.className='dim'
+ el.onpointerdown=e=>{if(!active||gesture)return;if(el.classList.contains('dim')){$('msg').textContent='이 블록은 지금 놓을 자리가 없어요.';return}
+ selected=j;for(let b of tray.children)b.classList.toggle('selected',el===b);$('msg').textContent='놓을 칸을 누르거나, 끌어서 위치를 맞춰요.';begin(e,true)}})
+}
+function clear(){float.replaceChildren();gesture=null;paint()}
+function begin(e,fromTray){gesture={id:e.pointerId,x:e.clientX,y:e.clientY,fromTray,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}
+board.onpointerdown=e=>{if(!active||gesture)return;if(selected<0){$('msg').textContent='아래에서 블록을 먼저 골라 주세요.';return}begin(e,false);aim(e,false)}
+function aim(e,drop){
+ if(!gesture||gesture.id!==e.pointerId||!active||selected<0)return
+ let g=gesture,p=game.tray[selected],s=shapeOf(p),x=e.clientX,y=e.clientY
+ if(Math.hypot(x-g.x,y-g.y)>7)g.moved=true
+ if(g.fromTray&&!g.moved)return
+ let a=cells[0].getBoundingClientRect(),step=cells[1].getBoundingClientRect().left-a.left
+ let left=x-(g.fromTray?s.w:1)*step/2,top=y-(g.fromTray?(e.pointerType==='mouse'?s.h*step/2:s.h*step+24):step/2)
+ let c=Math.round((left-a.left)/step),r=Math.round((top-a.top)/step)
+ paint()
+ if(g.fromTray){if(!float.children.length)piece(float,p);Object.assign(float.style,{left:left+'px',top:top+'px',gridTemplateColumns:'repeat('+s.w+','+(step-2)+'px)',gridTemplateRows:'repeat('+s.h+','+(step-2)+'px)'})}
+ if(c< -1||r< -1||c>10-s.w+1||r>10-s.h+1)return
+ c=Math.max(0,Math.min(10-s.w,c));r=Math.max(0,Math.min(10-s.h,r))
+ const ok=canPlace(game.board,s,r,c)
+ float.style.opacity=ok?'0':'0.75'
+ if(!drop){for(let [dy,dx] of s.cells){let cell=cells[(r+dy)*10+c+dx];if(ok)cell.dataset.c=p.color;cell.className=ok?'ghost':'bad'}
+ if(ok){let l=previewLines(game.board,s,r,c);cells.forEach((el,i)=>{if(l.rows.includes(Math.floor(i/10))||l.cols.includes(i%10))el.classList.add('line')})}return}
+ if(!ok){$('msg').textContent='겹치지 않는 빈칸에 놓아 주세요.';return}
+ if(timed&&!secondsLeft(end)){tick();return}
+ game=placePiece(game,selected,r,c);selected=-1
+ if(timed)saveAttack(game,end,base)
+ else {updateStats(t=>({...t,best:Math.max(t.best,game.score),lines:t.lines+game.last.lines,bestCombo:Math.max(t.bestCombo,game.maxCombo),games:t.games+Number(game.over)}));if(game.over)clearSolo();else saveSolo(game)}
+ $('msg').textContent=(game.last.lines?game.last.lines+'줄 완성!  ':'')+'+'+game.last.gained+'점'
+ if(prefs.fx)audio.play(game.last.lines?[392,523,659]:[330])
+ draw();tick()
+}
+document.onpointermove=e=>{if(gesture)aim(e,false)}
+document.onpointerup=e=>{if(gesture?.id!==e.pointerId)return;let prev=game;aim(e,true);clear();if(prev!==game)for(let [r,c] of game.last.placed)cells[r*10+c].classList.add('pop')}
+document.onpointercancel=clear
+function modal(title,info,go,alt,cancel){
+ $('heading').textContent=title;$('info').textContent=info;$('go').textContent=go;$('attack').hidden=!alt;$('attack').textContent=alt||'';$('cancel').hidden=!cancel
+ if(!box.open)box.showModal()
+}
+function home(){
+ clear();active=false;sync();screen='home'
+ let saved=loadSolo(),run=loadAttack()
+ if(run&&!secondsLeft(run.end)){start(true,false);return}
+ modal('JEWEL LEGEND','가로 또는 세로 한 줄을 채워 보석을 지워요.',saved?'솔로 이어하기 · '+saved.score+'점':'솔로 플레이',run?'타임어택 이어하기':'3분 타임어택')
+}
+function start(t,fresh){
+ clear();timed=t;screen='play';let run=t&&!fresh?loadAttack():null
+ base=run?.initialBest??(t?attackBest():getStats().best)
+ game=run?.state??(!t&&!fresh?loadSolo():null)??createGame(randomSeed())
+ end=t?(run?.end??Date.now()+duration):0
+ if(t&&!run)saveAttack(game,end,base);if(!t)saveSolo(game)
+ lastSec=181;active=true;selected=-1;box.close();$('msg').textContent=hint;draw();sync();tick()
+}
+function tick(){
+ if(!active)return
+ let t=timed?secondsLeft(end):180
+ if(timed){$('clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');$('clock').style.color=t<=10?'#ff789c':'#ffdf88'
+ if(t<=10&&lastSec!==t&&prefs.fx)audio.play(t?[740]:[659,523,392,262]);lastSec=t}
+ if(t&& !game.over)return
+ active=false;clear();sync();if(timed&&loadAttack()?.end===end)saveAttack(game,end,base)
+ screen='done';modal(t?'게임 종료':'시간 종료!',(game.score>base?'새 최고 기록!  ':'')+game.score+'점 · '+game.lines+'줄 완성','다시 도전하기','홈으로')
+}
+$('go').onclick=()=>screen==='home'?start(false,false):start(screen==='intro'||timed,true)
+$('attack').onclick=()=>{if(screen!=='home'){home();return}if(loadAttack()){start(true,false);return}screen='intro';modal('3분 타임어택','시작 후 화면을 나가도 시간은 흘러요. 놓을 자리가 없으면 도전이 끝나요.','도전 시작','홈으로')}
+$('home').onclick=home
+$('reset').onclick=()=>{clear();screen='reset';modal('다시 시작할까요?',timed?'현재 도전이 끝나요. 최고 기록은 유지돼요.':'현재 보드가 초기화돼요. 최고 기록은 유지돼요.','새 게임 시작',null,true)}
+$('cancel').onclick=()=>{screen='play';box.close()}
+box.oncancel=e=>{if(!active)e.preventDefault()}
+draw();home();setInterval(tick,150);document.onvisibilitychange=()=>{clear();tick();sync()}
+</script></html>
